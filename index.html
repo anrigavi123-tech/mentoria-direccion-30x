@@ -534,7 +534,7 @@ html.motion .stack.rv:not(.in) i{transform:scaleX(0)}
 
   <div class="section" id="com">
     <h2>Comisión de noviembre</h2>
-    <p class="sub">Sebastián recibe el 1,5 % de lo que vende Instagram y TikTok. De esa comisión, el 17,5 % es para Rich por la mentoría, como abono a sus servicios.</p>
+    <p class="sub">Sebastián recibe el 1,5 % de lo que vende toda la vertical: Instagram y TikTok y Ventas con LinkedIn, y Paid Media desde su lanzamiento. De esa comisión, el 17,5 % es para Rich por la mentoría, como abono a sus servicios.</p>
     <div class="flow" id="com-flow"></div>
     <p class="src" id="com-src"></p>
   </div>
@@ -720,7 +720,7 @@ const NOV={
 };
 
 /* ---------- comisión de noviembre ---------- */
-const COM={mes:"noviembre",base:37707.5,baseLab:"Venta de Instagram y TikTok en noviembre",pctSeb:1.5,pctRich:17.5};
+const COM={mes:"noviembre",base:109137.5,cupos:59,baseLab:"Venta de la vertical en noviembre",pctSeb:1.5,pctRich:17.5};
 
 /* ---------- masterclass ---------- */
 const MC=[
@@ -1062,8 +1062,8 @@ const usd2=v=>v.toLocaleString("es-CO",{minimumFractionDigits:2,maximumFractionD
 function renderCom(){
   const seb=COM.base*COM.pctSeb/100,rich=seb*COM.pctRich/100;
   const arr='<div class="arr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>';
-  $("#com-flow").innerHTML=`<div class="box"><span>${esc(COM.baseLab)}</span><b>${usd2(COM.base)}</b><p>19 cupos vendidos.</p></div>${arr}<div class="box"><span>Comisión de Sebastián · ${pct(COM.pctSeb)}</span><b>${usd2(seb)}</b><p>1,5 % de la venta del programa.</p></div>${arr}<div class="box me"><span>Para Rich · ${pct(COM.pctRich)} de la comisión</span><b>${usd2(rich)}</b><p>Abono a los servicios de mentoría de ${COM.mes}.</p></div>`;
-  $("#com-src").textContent=`Base: venta ganada en HubSpot de Instagram y TikTok del 1 al 30 de noviembre, según los datos del tablero diario (lectura del 3 dic). Si la comisión se liquida sobre lo cobrado y no sobre lo vendido, el monto cambia. Si la base fuera toda la vertical (${usd(NOV.nov.venta)}), serían ${usd2(NOV.nov.venta*COM.pctSeb/100)} para Sebastián y ${usd2(NOV.nov.venta*COM.pctSeb/100*COM.pctRich/100)} para Rich. No se acordaron tramos.`;
+  $("#com-flow").innerHTML=`<div class="box"><span>${esc(COM.baseLab)}</span><b>${usd2(COM.base)}</b><p>${COM.cupos} cupos: Instagram y TikTok 37.707,50 y LinkedIn 71.430.</p></div>${arr}<div class="box"><span>Comisión de Sebastián · ${pct(COM.pctSeb)}</span><b>${usd2(seb)}</b><p>1,5 % de la venta de la vertical.</p></div>${arr}<div class="box me"><span>Para Rich · ${pct(COM.pctRich)} de la comisión</span><b>${usd2(rich)}</b><p>Abono a los servicios de mentoría de ${COM.mes}.</p></div>`;
+  $("#com-src").textContent=`Base: venta ganada en HubSpot de los programas de la vertical del 1 al 30 de noviembre, según los datos del tablero diario (lectura del 3 dic). Incluye los 34.900 US$ que vendieron closers de otros equipos. Si la comisión se liquida sobre lo cobrado y no sobre lo vendido, el monto cambia. No se acordaron tramos.`;
 }
 
 /* ---------- resultados: masterclass ---------- */
