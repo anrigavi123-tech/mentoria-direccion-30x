@@ -506,7 +506,7 @@ html.motion .stack.rv:not(.in) i{transform:scaleX(0)}
 <section class="view" id="v-resultados" aria-labelledby="h-res" hidden>
   <div class="intro">
     <h2 id="h-res">Cómo va la vertical Social Media</h2>
-    <p class="lead">Instagram y TikTok más Ventas con LinkedIn, con los datos de HubSpot del tablero diario. Cada lunes se anota un corte nuevo. Lo que no tiene dato aparece como «sin dato» y aquí no se estima nada; las metas del embudo sí son un cálculo, y se explica cómo sale.</p>
+    <p class="lead">Instagram y TikTok más Ventas con LinkedIn, con los datos de HubSpot del tablero diario de Apelis, que se lee directo; ya no hay que anotar cortes a mano. Lo que no tiene dato aparece como «sin dato» y aquí no se estima nada; las metas del embudo sí son un cálculo, y se explica cómo sale.</p>
   </div>
 
   <div class="section" id="dic">
@@ -546,12 +546,20 @@ html.motion .stack.rv:not(.in) i{transform:scaleX(0)}
   </div>
 
   <div class="section">
-    <h2>Último corte anotado</h2>
+    <h2>Último corte del tablero</h2>
     <div class="kpis" id="kpis"></div>
   </div>
   <div class="charts">
-    <div class="chart"><h3>Asistencia por semana</h3><p class="src">Porcentaje de reuniones a las que el cliente se conectó. Meta: 50 %. La última semana va del 30 de noviembre al 2 de diciembre.</p><div class="plot" id="ch-asis"></div></div>
-    <div class="chart"><h3>Venta por semana</h3><p class="src">Dólares de la vertical. La última barra solo tiene tres días.</p><div class="plot" id="ch-ventas"></div></div>
+    <div class="chart"><h3>Asistencia por semana</h3><p class="src">Porcentaje de reuniones a las que el cliente se conectó. Meta: 50 %. La última semana, del 30 de noviembre al 6 de diciembre, sale de la vista del tablero: reuniones terminadas sobre agendadas.</p><div class="plot" id="ch-asis"></div></div>
+    <div class="chart"><h3>Venta por semana</h3><p class="src">Dólares de la vertical, de lunes a domingo.</p><div class="plot" id="ch-ventas"></div></div>
+  </div>
+  <div class="section">
+    <h3>Por closer · diciembre al 6</h3>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Closer</th><th>Venta</th><th>Ritmo</th><th>Agendas</th><th>Asistencia</th><th>Cierre</th><th>Sin actualizar</th><th>Por cobrar</th></tr></thead>
+      <tbody id="t-closers-dic"></tbody>
+    </table></div>
+    <p class="src" id="src-closers-dic"></p>
   </div>
   <div class="section">
     <h3>Por closer · noviembre completo</h3>
@@ -568,32 +576,16 @@ html.motion .stack.rv:not(.in) i{transform:scaleX(0)}
   <div class="section">
     <h3>Todos los cortes</h3>
     <div class="tablewrap"><table>
-      <thead><tr><th>Fecha</th><th>Ventas del mes</th><th>Reuniones o agendas</th><th>Asistencia</th><th>Cierre</th><th>Sin actualizar</th><th>De dónde sale</th><th><span class="sr" style="position:absolute;left:-9999px">Acciones</span></th></tr></thead>
+      <thead><tr><th>Fecha</th><th>Ventas del mes</th><th>Reuniones o agendas</th><th>Asistencia</th><th>Cierre</th><th>Sin actualizar</th><th>De dónde sale</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table></div>
-    <div class="actions"><button class="btn ghost" type="button" id="b-export">Descargar respaldo</button><label class="btn ghost" for="b-import" style="cursor:pointer">Cargar respaldo</label><input type="file" id="b-import" accept="application/json,.json" hidden><span class="msg" id="io-msg" role="status"></span></div>
   </div>
-  <form class="section" id="f-corte" novalidate>
-    <div><h3>Anotar un corte</h3><p class="src" style="margin-top:4px">Copia las cifras del mes que muestra el tablero diario. Deja vacío lo que no tengas. La fuente es obligatoria, por ejemplo: tablero diario, lectura del 30 nov a las 7 a. m.</p></div>
-    <div class="form">
-      <label class="field" for="c-fecha">Fecha del corte<input id="c-fecha" type="date" required></label>
-      <label class="field" for="c-tot">Ventas del mes de la vertical<input id="c-tot" inputmode="numeric" placeholder="En dólares"></label>
-      <label class="field" for="c-ag">Reuniones del mes<input id="c-ag" inputmode="numeric" placeholder="Número"></label>
-      <label class="field" for="c-as">Asistencia del mes<input id="c-as" inputmode="decimal" placeholder="%"></label>
-      <label class="field" for="c-ci">Conversión del mes<input id="c-ci" inputmode="decimal" placeholder="%"></label>
-      <label class="field" for="c-cr">Reuniones sin actualizar<input id="c-cr" inputmode="decimal" placeholder="%"></label>
-      <label class="field w2" for="c-per">Periodo<input id="c-per" placeholder="Mes al 30 nov, toda la vertical"></label>
-      <label class="field w2" for="c-src">Fuente<input id="c-src" placeholder="Panel, filtro y fecha"></label>
-      <label class="field w2" for="c-nota">Nota<input id="c-nota" placeholder="Datos por closer, contexto o alertas"></label>
-    </div>
-    <div class="actions"><button class="btn" type="submit">Guardar corte</button><span class="msg" id="c-msg" role="status"></span></div>
-  </form>
 </section>
 </main>
 
 <footer><div class="wrap">
   <p>Fuentes: ocho grabaciones de Grain del 31 de octubre al 26 de noviembre de 2026 (la del 26 está en dos partes) y el resumen de Rich de la sesión del 1 de diciembre, que no quedó grabada. Los minutos citados son los de cada grabación.</p>
-  <p>Cifras de la vertical: tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 3 de diciembre a las 5:53 y corte del 2. Noviembre y octubre se calcularon con los datos de ese tablero y su misma regla.</p>
+  <p>Cifras de la vertical: tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 7 de diciembre a las 6:57 y corte del domingo 6. Noviembre y octubre se calcularon con los datos de ese tablero leídos el 3 de diciembre, con su misma regla.</p>
 </div></footer>
 
 <script>
@@ -601,7 +593,7 @@ html.motion .stack.rv:not(.in) i{transform:scaleX(0)}
 /* ================= contenido ================= */
 const TEMA={datos:"Datos y CRM",asis:"Asistencia",agen:"Agendas",cierre:"Cierre",seg:"Seguimiento",dir:"Dirección",ofer:"Oferta",crec:"Crecimiento"};
 const APR=[
- {t:"datos",h:"Ya hay dato diario de la vertical",fig:"54 % de la meta",idea:"Desde esta semana hay un tablero diario de Social Media Sales con datos de HubSpot. Al 25 de noviembre van 94.378 dólares de una meta de 175.000, el 65 % de lo que se esperaba a esa fecha.",dato:"94.378 US$ y 51 cupos; faltan 80.622 US$, unos 16.124 US$ por día.",src:"Tablero diario, corte del 25 nov",act:"Cada lunes se anota el corte del tablero en Resultados y se compara con la semana anterior.",ses:10},
+ {t:"datos",h:"Ya hay dato diario de la vertical",fig:"54 % de la meta",idea:"Desde esta semana hay un tablero diario de Social Media Sales con datos de HubSpot. Al 25 de noviembre van 94.378 dólares de una meta de 175.000, el 65 % de lo que se esperaba a esa fecha.",dato:"94.378 US$ y 51 cupos; faltan 80.622 US$, unos 16.124 US$ por día.",src:"Tablero diario, corte del 25 nov",act:"Cada lunes se actualiza Resultados con el tablero y se compara con la semana anterior.",ses:10},
  {t:"asis",h:"El problema principal sigue siendo la asistencia",fig:"34 % vs 45 %",idea:"Noviembre tiene más reuniones que octubre, pero se conecta menos gente: 34 % frente a 45 %. Instagram y TikTok está en 30 % y LinkedIn en 36 %. La meta es 50 %.",dato:"Asistencia del mes 34 % (octubre 45 %). En la semana del 23 nov, 40 %.",src:"Tablero diario, corte del 25 nov · 26 nov, min 56:15",act:"Confirmar cada cita, dejar disponibles las que no confirman en lugar de cancelarlas y llamar a la hora de la reunión.",ses:9},
  {t:"asis",h:"Llamar a la hora de la reunión sube la asistencia",fig:"≈ 50 %",idea:"El mensaje automático confirma, pero mucha gente no se conecta si nadie la llama. Rich mantiene cerca de la mitad de asistencia porque llama tres veces, y la llamada por el número de HubSpot contesta más que la de WhatsApp.",dato:"Cerca de 50 % de asistencia de Rich llamando tres veces.",src:"9 nov, min 18:10 · 26 nov, min 24:49 y 25:07",act:"Cada closer llama dos veces por el número de HubSpot y una por WhatsApp al empezar la reunión.",ses:9},
  {t:"agen",h:"El volumen ya no es el problema",fig:"738 vs 604",idea:"Ander cumplió: en noviembre hubo 738 reuniones frente a 604 en octubre, y el equipo sumó cerca de 600 agendas de las 700 de la meta. El problema está en lo que pasa después: asistencia y cierre.",dato:"738 reuniones al 25 nov, 22 % más que en octubre.",src:"Tablero diario, corte del 25 nov · 26 nov (parte 2), min 7:13 y 8:12",act:"Mantener el volumen y poner el esfuerzo del equipo en asistencia y cierre.",ses:11},
@@ -641,7 +633,7 @@ const SES=[
  {n:11,f:"2026-12-04",h:"Masterclass del 17 de diciembre",para:"Diseñar la masterclass para que agende y se pueda medir.",sale:"Estructura con la agenda abierta a mitad de sesión y premios de fin de año, responsable de comunidades (Maca o Dani) y tablero de asistentes, registrados, agendas y cierres.",mide:"Asistentes, registrados, agendas y cierres de la masterclass.",temas:["crec","demanda"]},
  {n:12,f:"2026-12-09",h:"Lanzamiento de Paid Media",para:"Llegar al lanzamiento del 10 de diciembre con el pitch y las referencias listas, y buscar la vía más corta de la parte alta del embudo al pago.",sale:"Pitch del programa, casos de referencia y acceso del equipo al coach del Second Brain.",mide:"Agendas y ventas de Paid Media en su primera semana.",temas:["oferta","brain"]},
  {n:13,f:"2026-12-11",h:"Asistencia en toda la vertical",para:"Revisar qué subió la asistencia: correo, llamada a la hora y el BDR nuevo.",sale:"Resultado del correo de confirmación, del diagnóstico de Juan Pablo y del BDR que trabaja con la planilla de Javier.",mide:"Asistencia semanal frente al 33 % de noviembre y reuniones sin resultado.",temas:["asis","seg"]},
- {n:14,f:"2026-12-15",h:"Equipo, cobro y comisiones",para:"Ordenar incentivos, cobro de lo vendido y el corte de comisiones.",sale:"Plan de equipo para enero, tablero de cobro y corte de comisiones al 15 de diciembre.",mide:"Dinero por cobrar (88.926 dólares al 3 dic) y ventas por closer.",temas:["cobro","equipo"]},
+ {n:14,f:"2026-12-15",h:"Equipo, cobro y comisiones",para:"Ordenar incentivos, cobro de lo vendido y el corte de comisiones.",sale:"Plan de equipo para enero, tablero de cobro y corte de comisiones al 15 de diciembre.",mide:"Dinero por cobrar (98.926 dólares al 7 dic) y ventas por closer.",temas:["cobro","equipo"]},
  {n:15,f:"2026-12-18",h:"Cierre de la mentoría",para:"Entregar el sistema de dirección y comparar los resultados con el punto de partida.",sale:"Manual de dirección, resultados frente al 31 de octubre, cifras de la masterclass, plan de enero y cierre del acuerdo.",mide:"Todos los indicadores frente al 31 de octubre.",temas:["rituales","enero"],final:true}
 ];
 const HECHAS=9;
@@ -663,7 +655,7 @@ const TEMAS=[
  {k:"crec",h:"Crecimiento",e:"run",d:"Masterclass el 17 de diciembre y otra en enero. Faltan la estructura y la medición."},
  {k:"rituales",h:"Rutinas de dirección y manual",e:"run",d:"Hay reunión diaria y revisión nocturna. Falta escribirlas como sistema."},
  {k:"oferta",h:"Precio y oferta",e:"run",d:"El equipo ya vende combos y Rich probó la reserva de 300 dólares."},
- {k:"cobro",h:"Cobro y cartera",e:"bad",d:"Hay 88.926 dólares por cobrar al 3 de diciembre; 31.561 son de ventas con más de 30 días."},
+ {k:"cobro",h:"Cobro y cartera",e:"bad",d:"Hay 98.926 dólares por cobrar al 7 de diciembre en 71 ventas; 31.961 son de ventas con más de 30 días. Nadie gestionó cobro el domingo."},
  {k:"equipo",h:"Equipo: contratación, incentivos y uno a uno",e:"run",d:"Uno a uno hechos con los tres closers y un BDR nuevo que trabaja con la planilla de Javier."},
  {k:"enero",h:"Plan de enero y programa nuevo",e:"run",d:"Paid Media se lanza el 10 de diciembre y la segunda masterclass es en enero."}
 ];
@@ -675,10 +667,11 @@ const SEED=[
  {id:"s-1121",seed:1,fecha:"2026-11-21",periodo:"Últimos 7 días, por closer",fuente:"Sesión del 21 nov, min 22:06, 23:15 y 37:23",nota:"No hay total del equipo. Asistencia: Daniela 33 %, Angely 38 %. Cierre: Daniela 31 %, Angely 9 %. 28 agendas nuevas el jueves 19 nov."},
  {id:"s-1125",seed:1,fecha:"2026-11-25",periodo:"Mes al 25 nov, toda la vertical (Instagram y TikTok + LinkedIn)",total:94378,agendas:738,asistencia:34,cierre:16,sinact:4.1,fuente:"Tablero diario «Seguimiento diario 30X», lectura de HubSpot del 26 nov a las 7:02",nota:"51 cupos: 54 % de la meta de 175.000 y 65 % del ritmo esperado. 30 de 738 reuniones sin actualizar. Asistencia: Instagram y TikTok 30 %, LinkedIn 36 %."},
  {id:"s-1130",seed:1,fecha:"2026-11-30",periodo:"Noviembre completo, toda la vertical",total:109138,agendas:802,asistencia:33.3,cierre:16.9,sinact:6.5,fuente:"Datos del tablero diario, lectura de HubSpot del 3 dic a las 5:53",nota:"59 cupos: 62 % de la meta de 175.000. Instagram y TikTok 37.708 US$, LinkedIn 71.430 US$. 483 reuniones sin conectarse y 52 sin actualizar."},
- {id:"s-1202",seed:1,fecha:"2026-12-02",periodo:"Diciembre al 2, toda la vertical",total:13750,agendas:58,asistencia:27.6,cierre:31.2,sinact:12.1,fuente:"Tablero diario, lectura de HubSpot del 3 dic a las 5:53",nota:"7 cupos, 112 % del ritmo esperado para la meta de 190.000. Asistencia: Instagram y TikTok 38 %, LinkedIn 24 %."}
+ {id:"s-1202",seed:1,fecha:"2026-12-02",periodo:"Diciembre al 2, toda la vertical",total:13750,agendas:58,asistencia:27.6,cierre:31.2,sinact:12.1,fuente:"Tablero diario, lectura de HubSpot del 3 dic a las 5:53",nota:"7 cupos, 112 % del ritmo esperado para la meta de 190.000. Asistencia: Instagram y TikTok 38 %, LinkedIn 24 %."},
+ {id:"s-1206",seed:1,fecha:"2026-12-06",periodo:"Diciembre al 6, toda la vertical",total:28800,agendas:97,asistencia:28.9,cierre:35.7,sinact:13.4,fuente:"Tablero diario, lectura de HubSpot del 7 dic a las 6:57",nota:"15 cupos, 78 % del ritmo esperado (36.774). Instagram y TikTok 8.000, LinkedIn 20.800, Paid Media 0. 27 de 97 agendas canceladas; sin canceladas la asistencia es 40 %. 9 compromisos verbales abiertos por 17.500."}
 ];
 const METAS={"2026-11":175000,"2026-12":190000};
-/* semanas de lunes a domingo, toda la vertical; la última va del 30 nov al 2 dic */
+/* semanas de lunes a domingo, toda la vertical. Hasta el 23 nov: datos dr del tablero (asistencia = atendidas/reuniones). La del 30 nov: vista del tablero al 6 dic (terminadas/agendas, cierre/terminadas); venta = 7.500 del 30 nov + 28.800 del 1 al 6 dic */
 const SEM=[
  {f:"2026-10-12",venta:23805,asis:42.1,conv:14.8},
  {f:"2026-10-19",venta:29650,asis:46.2,conv:9.3},
@@ -687,7 +680,7 @@ const SEM=[
  {f:"2026-11-09",venta:30623,asis:34.2,conv:18.9},
  {f:"2026-11-16",venta:42110,asis:37.7,conv:16.9},
  {f:"2026-11-23",venta:14955,asis:34.8,conv:8.5},
- {f:"2026-11-30",venta:21250,asis:27,conv:25,parcial:true}
+ {f:"2026-11-30",venta:36300,asis:30.2,conv:30.8}
 ];
 /* noviembre completo, solo programas de la vertical */
 const CLOSERS=[
@@ -695,13 +688,20 @@ const CLOSERS=[
  {n:"Daniela Camacho",venta:23918,cupos:12,reu:187,asis:30.5,conv:21.1,ga:12,sin:7,plan:"Asistencia y volumen: puede ganar el doble"},
  {n:"Angely Estrada",venta:15015,cupos:8,reu:183,asis:31.1,conv:10.5,ga:6,sin:2,plan:"Cámara, reuniones completas y discovery"}
 ];
-const CARTERA={fecha:"2026-12-03",porCobrar:88926,ventasConSaldo:65,vendido:271524,cobrado:182597,pct:67,mas30:31561};
+/* diciembre del 1 al 6, vista del tablero (lectura 7 dic 6:57); cartera desde septiembre */
+const CLOSERS_DIC=[
+ {n:"Daniela Camacho",meta:56000,venta:18750,cupos:8,ritmo:173,ag:27,te:11,ga:6,can:2,sin:2,cobrar:51648,saldo:32},
+ {n:"Juan Pablo Ríos",meta:60000,venta:9850,cupos:5,ritmo:85,ag:41,te:9,ga:3,can:15,sin:7,cobrar:35324,saldo:31},
+ {n:"Angely Estrada",meta:32000,venta:1950,cupos:1,ritmo:31,ag:29,te:8,ga:1,can:10,sin:4,cobrar:11955,saldo:8}
+];
+const CARTERA={fecha:"2026-12-07",porCobrar:98926,ventasConSaldo:71,vendido:280569,cobrado:181642,pct:65,mas30:31961};
 const FUENTE_TABLERO="Datos del tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 3 dic a las 5:53. Venta y reuniones de los programas de la vertical.";
+const FUENTE_DIC="Vista del tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 7 dic a las 6:57, mes del 1 al 6.";
 
 /* ---------- diciembre en embudo ---------- */
 /* base: octubre + noviembre de la vertical. 102 ventas ganadas de 584 reuniones atendidas; 268.492,52 US$ */
 const BASE={conv:102/584,ticket:268492.52/102,meses:"octubre y noviembre"};
-const DIC={meta:190000,dias:31,corte:"2026-12-02",reu:58,te:16,ga:5,venta:13750,cupos:7};
+const DIC={meta:190000,dias:31,corte:"2026-12-06",reu:97,te:28,ga:10,venta:28800,cupos:15,can:27};
 
 /* ---------- noviembre frente a octubre ---------- */
 const NOV={
@@ -759,9 +759,8 @@ const today=(()=>{const d=new Date();d.setHours(0,0,0,0);return d})();
 const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
-const K_DONE="mentoria30x.hechas.v1",K_CORTES="mentoria30x.cortes.v1";
+const K_DONE="mentoria30x.hechas.v1";
 let done=store.get(K_DONE,{});
-let cortes=store.get(K_CORTES,[]);
 const isDone=s=>s.n<=HECHAS||!!done[s.n];
 const usd=v=>Math.round(v).toLocaleString("es-CO")+" US$";
 const pct=v=>(Math.round(v*10)/10).toLocaleString("es-CO")+" %";
@@ -813,7 +812,7 @@ const io=!reduced&&"IntersectionObserver" in window?new IntersectionObserver(es=
 function sweep(root){if(!io||!root)return;root.querySelectorAll(".rv:not(.in)").forEach(el=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&(r.width||r.height)){el.classList.add("in");io.unobserve(el)}})}
 let sweepT=null;addEventListener("scroll",()=>{clearTimeout(sweepT);sweepT=setTimeout(()=>sweep(document),400)},{passive:true});
 if(io)document.documentElement.classList.add("motion");
-const RV=[".lead",".section>h2",".section>h3",".section>p",".stat",".lever",".next>*",".item",".week>h3",".sess",".cut",".topic",".kpi",".chart",".tablewrap",".actions","#f-corte>div",".past span",".chips button",".tl-legend",".legend","#t-bar",".sub",".seg",".fn-row",".fn-rate",".cmp>div",".stack",".stack-legend",".fail>div",".flow>.box",".mc",".acu li",".linkrow"].join(",");
+const RV=[".lead",".section>h2",".section>h3",".section>p",".stat",".lever",".next>*",".item",".week>h3",".sess",".cut",".topic",".kpi",".chart",".tablewrap",".actions",".past span",".chips button",".tl-legend",".legend","#t-bar",".sub",".seg",".fn-row",".fn-rate",".cmp>div",".stack",".stack-legend",".fail>div",".flow>.box",".mc",".acu li",".linkrow"].join(",");
 function reveal(root){
   if(!io||!root)return;
   const count=new Map();
@@ -917,7 +916,7 @@ function renderPlan(){
     const a=pd(w),b=new Date(a);b.setDate(b.getDate()+6);
     const label=a.getMonth()===b.getMonth()?`Semana del ${a.getDate()} al ${b.getDate()} de ${MESL[b.getMonth()]}`:`Semana del ${a.getDate()} de ${MESL[a.getMonth()]} al ${b.getDate()} de ${MESL[b.getMonth()]}`;
     return `<div class="week"><h3>${label}</h3><div class="rows">${groups[w].map(it=>{
-      if(it.k==="c")return `<div class="cut"><i class="lg-tick"></i><span><b>${fLong(it.c.f)[0].toUpperCase()+fLong(it.c.f).slice(1)}.</b> ${esc(it.c.h)}. Sebastián trae el panel filtrado y se anota en Resultados.</span></div>`;
+      if(it.k==="c")return `<div class="cut"><i class="lg-tick"></i><span><b>${fLong(it.c.f)[0].toUpperCase()+fLong(it.c.f).slice(1)}.</b> ${esc(it.c.h)}. Se toma directo del tablero diario de Apelis.</span></div>`;
       const s=it.s,dn=isDone(s);
       return `<article class="sess${s.final?" final":""}${dn?" is-done":""}" id="ses-${s.n}"><div><p class="when">Sesión ${s.n} · ${fLong(s.f)}</p><h3>${esc(s.h)}</h3><dl><div><dt>Para qué</dt><dd>${esc(s.para)}</dd></div><div><dt>Qué debe salir</dt><dd>${esc(s.sale)}</dd></div><div><dt>Cómo lo medimos</dt><dd>${esc(s.mide)}</dd></div></dl></div><label class="check" for="d-${s.n}"><input type="checkbox" id="d-${s.n}" data-n="${s.n}"${dn?" checked":""}><span class="box"><svg viewBox="0 0 12 12"><path d="M2 6.5 5 9l5-6"/></svg></span>Hecha</label></article>`}).join("")}</div></div>`}).join("");
   document.querySelectorAll("#weeks input[data-n]").forEach(i=>i.addEventListener("change",()=>{
@@ -931,7 +930,7 @@ function renderPlan(){
 }
 
 /* ================= resultados ================= */
-function allCortes(){return [...SEED,...cortes].sort((x,y)=>x.fecha<y.fecha?-1:x.fecha>y.fecha?1:0)}
+function allCortes(){return [...SEED].sort((x,y)=>x.fecha<y.fecha?-1:x.fecha>y.fecha?1:0)}
 const tot=c=>num(c.total)!=null?num(c.total):(num(c.ig)!=null&&num(c.li)!=null?num(c.ig)+num(c.li):null);
 function lastOf(f){const a=allCortes();for(let i=a.length-1;i>=0;i--){const v=f==="total"?tot(a[i]):num(a[i][f]);if(v!=null)return {v,c:a[i]}}return null}
 function kpiHTML(k,i){
@@ -1007,7 +1006,10 @@ function renderCharts(animate){
 }
 function renderClosers(){
   $("#t-closers").innerHTML=CLOSERS.map(c=>`<tr><td><b>${esc(c.n)}</b></td><td class="n">${usd(c.venta)}<span class="note">${c.cupos} cupos</span></td><td class="n">${c.reu}</td><td class="n">${pct(c.asis)}</td><td class="n">${pct(c.conv)}</td><td class="n">${c.ga}</td><td class="n">${c.sin}</td><td>${esc(c.plan)}</td></tr>`).join("");
-  $("#src-closers").textContent=FUENTE_TABLERO+" Los tres closers suman 74.238 US$. Los otros 34.900 US$ de la vertical los vendieron closers de otros equipos: Luigi 16.200, Jesús 6.750, Rich 6.550, Julio 1.500 y 3.900 de otra persona. Del 1 al 2 de diciembre: Daniela 7.850 US$ (4 ventas de 6 atendidas), Juan Pablo 5.900 US$ (1 de 5) y Angely 0 (0 de 3).";
+  $("#src-closers").textContent=FUENTE_TABLERO+" Los tres closers suman 74.238 US$. Los otros 34.900 US$ de la vertical los vendieron closers de otros equipos: Luigi 16.200, Jesús 6.750, Rich 6.550, Julio 1.500 y 3.900 de otra persona. Diciembre va en la tabla de arriba.";
+  const st=r=>r>=100?["ok","al ritmo"]:r>=85?["run","cerca"]:["bad","atrás"];
+  $("#t-closers-dic").innerHTML=CLOSERS_DIC.map(c=>{const k=st(c.ritmo);return `<tr><td><b>${esc(c.n)}</b></td><td class="n">${usd(c.venta)}<span class="note">${c.cupos} ${c.cupos===1?"cupo":"cupos"} · meta ${usd(c.meta)}</span></td><td class="n"><span class="pillst ${k[0]}">${c.ritmo} %</span><span class="note">${k[1]}</span></td><td class="n">${c.ag}<span class="note">${c.can} canceladas</span></td><td class="n">${pct(c.te/c.ag*100)}<span class="note">${c.te} terminadas</span></td><td class="n">${pct(c.ga/c.te*100)}<span class="note">${c.ga} ${c.ga===1?"ganada":"ganadas"}</span></td><td class="n">${c.sin}</td><td class="n">${usd(c.cobrar)}<span class="note">${c.saldo} ventas con saldo</span></td></tr>`}).join("");
+  $("#src-closers-dic").textContent=FUENTE_DIC+" Ritmo: venta frente a lo que su meta pedía al día 6. Asistencia: terminadas sobre agendas; cierre: ganadas sobre terminadas. Las metas de los tres closers suman 148.000 de los 190.000 de la vertical; Paid Media (50.000) aún no vende. Juan Pablo tiene 15 de sus 41 agendas canceladas. Por cobrar: cartera desde septiembre.";
 }
 
 /* ---------- inicio: acuerdos ---------- */
@@ -1031,7 +1033,7 @@ function renderDic(){
     const m=Math.ceil(r.meta),esp=r.meta*f,p=Math.min(1,r.v/m),ritmo=r.v/esp;
     const st=ritmo>=1?["ok","al ritmo"]:ritmo>=.85?["run","cerca del ritmo"]:["bad","atrás del ritmo"];
     return `${r.rate?`<p class="fn-rate">${r.rate}</p>`:""}<div class="fn-row" style="--tw:${100-i*11}%"><div class="lab">${r.l}<small>${esc(r.s)}</small></div><div class="fn-track" role="img" aria-label="${r.l}: ${r.fmt(r.v)} de ${r.fmt(m)}; lo esperado al ${fShort(DIC.corte)} es ${r.fmt(esp)}"><i class="fill${ritmo>=1?" ok":""}" style="--p:${Math.max(p,.006)}"></i><span class="exp" style="left:${Math.min(100,esp/m*100)}%"><span>${r.fmt(esp)}</span></span></div><div class="val"><b>${r.fmt(r.v)}</b><span>de ${r.fmt(m)} · <span class="pillst ${st[0]}">${Math.round(ritmo*100)} % ${st[1]}</span></span></div></div>`}).join("");
-  $("#dic-src").textContent=`Corte del ${fLong(DIC.corte)}: ${DIC.reu} reuniones, ${DIC.te} atendidas (${pct(DIC.te/DIC.reu*100)}), ${DIC.ga} ganadas y ${usd(DIC.venta)}. Con 50 % de asistencia, el volumen necesario baja a ${int(Math.ceil(te/.5))} reuniones, casi las 802 de noviembre. Las metas por closer y por programa no están en el tablero: sin dato.`;
+  $("#dic-src").textContent=`Corte del ${fLong(DIC.corte)}, vista del tablero: ${DIC.reu} agendas (${DIC.can} canceladas), ${DIC.te} terminadas (${pct(DIC.te/DIC.reu*100)}), ${DIC.ga} ganadas (${pct(DIC.ga/DIC.te*100)} de las terminadas) y ${usd(DIC.venta)} en ${DIC.cupos} cupos. Con 50 % de asistencia, el volumen necesario baja a ${int(Math.ceil(te/.5))} reuniones, casi las 802 de noviembre. Metas del tablero por programa: Instagram y TikTok 72.000 (lleva 8.000), LinkedIn 68.000 (20.800) y Paid Media 50.000 (0).`;
   if(io)reveal($("#funnel"));
 }
 $("#seg-su").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;suDic=+b.dataset.su;$("#seg-su").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDic()});
@@ -1071,56 +1073,16 @@ function renderMC(){
   const v=x=>x==null?"Sin dato":int(x),r=(a,b)=>a==null||b==null||!b?"":` · ${pct(a/b*100)}`;
   $("#mcs").innerHTML=MC.map(m=>`<article class="mc"><p class="when">${m.f?fLong(m.f)[0].toUpperCase()+fLong(m.f).slice(1):esc(m.cuando)}</p><h3>${esc(m.h)}</h3><p>${esc(m.p)}</p><ol><li><span>1. Asistentes</span><span>${v(m.asis)}</span></li><li><span>2. Registrados</span><span>${v(m.reg)}${r(m.reg,m.asis)}</span></li><li><span>3. Agendas</span><span>${v(m.ag)}${r(m.ag,m.reg)}</span></li><li><span>4. Cierres</span><span>${v(m.ci)}${r(m.ci,m.ag)}</span></li></ol></article>`).join("");
 }
-let lastAdded=null;
 function renderTable(){
   const a=allCortes();
   const c=(v,f)=>v==null?'<span class="muted">Sin dato</span>':f(v);
-  $("#tbody").innerHTML=[...a].reverse().map(r=>`<tr${r.id===lastAdded?' class="new"':""}><td class="n"><b>${fShort(r.fecha)}</b>${r.periodo?`<span class="note">${esc(r.periodo)}</span>`:""}</td><td class="n">${c(tot(r),usd)}</td><td class="n">${c(num(r.agendas),v=>v.toLocaleString("es-CO"))}</td><td class="n">${c(num(r.asistencia),pct)}</td><td class="n">${c(num(r.cierre),pct)}</td><td class="n">${c(num(r.sinact),pct)}</td><td>${esc(r.fuente)}${r.nota?`<span class="note">${esc(r.nota)}</span>`:""}</td><td>${r.seed?'<span class="seedtag">Cargado</span>':`<span class="del" data-id="${esc(r.id)}"><button type="button" class="linkbtn" data-a="ask">Borrar</button></span>`}</td></tr>`).join("");
-  document.querySelectorAll(".del").forEach(w=>w.addEventListener("click",e=>{
-    const act=e.target.dataset.a;if(!act)return;
-    if(act==="ask"){w.innerHTML='<button type="button" class="linkbtn danger" data-a="yes">Sí, borrar</button> · <button type="button" class="linkbtn" data-a="no">Cancelar</button>';w.querySelector("[data-a=yes]").focus();return}
-    if(act==="no"){w.innerHTML='<button type="button" class="linkbtn" data-a="ask">Borrar</button>';return}
-    cortes=cortes.filter(x=>x.id!==w.dataset.id);store.set(K_CORTES,cortes);renderResultados(false);renderInicio(false);
-  }));
+  $("#tbody").innerHTML=[...a].reverse().map(r=>`<tr><td class="n"><b>${fShort(r.fecha)}</b>${r.periodo?`<span class="note">${esc(r.periodo)}</span>`:""}</td><td class="n">${c(tot(r),usd)}</td><td class="n">${c(num(r.agendas),v=>v.toLocaleString("es-CO"))}</td><td class="n">${c(num(r.asistencia),pct)}</td><td class="n">${c(num(r.cierre),pct)}</td><td class="n">${c(num(r.sinact),pct)}</td><td>${esc(r.fuente)}${r.nota?`<span class="note">${esc(r.nota)}</span>`:""}</td></tr>`).join("");
 }
 function renderResultados(animate){
   renderKpis();renderCharts(animate);renderClosers();renderTable();
   if(animate)document.querySelectorAll("#kpis .v[data-n],#cartera .v[data-n]").forEach(el=>tickTo(el,Number(el.dataset.n),el.dataset.f==="usd"?usd:pct));
 }
 
-$("#c-fecha").value=iso(today);
-$("#f-corte").addEventListener("submit",e=>{
-  e.preventDefault();const m=$("#c-msg");m.className="msg";
-  const money=id=>{const v=$(id).value.replace(/[.\s$]/g,"").replace(/,\d{1,2}$/,"").replace(/[^\d]/g,"");return v===""?null:Number(v)};
-  const per=id=>{const raw=$(id).value.trim();if(raw==="")return null;const v=Number(raw.replace("%","").replace(",","."));return isNaN(v)?NaN:v};
-  const f=$("#c-fecha").value,src=$("#c-src").value.trim();
-  if(!f){m.className="msg err";m.textContent="Falta la fecha del corte.";$("#c-fecha").focus();return}
-  if(!src){m.className="msg err";m.textContent="Escribe de dónde sale el dato. Sin fuente no se puede comparar.";$("#c-src").focus();return}
-  const r={id:"u-"+Date.now(),fecha:f,total:money("#c-tot"),agendas:money("#c-ag"),asistencia:per("#c-as"),cierre:per("#c-ci"),sinact:per("#c-cr"),periodo:$("#c-per").value.trim(),fuente:src,nota:$("#c-nota").value.trim()};
-  for(const [k,lab] of [["asistencia","La asistencia"],["cierre","La conversión"],["sinact","Las reuniones sin actualizar"]]){if(Number.isNaN(r[k])||r[k]!=null&&(r[k]<0||r[k]>100)){m.className="msg err";m.textContent=lab+" debe ser un número entre 0 y 100.";return}}
-  if(["total","agendas","asistencia","cierre","sinact"].every(k=>r[k]==null)&&!r.nota){m.className="msg err";m.textContent="El corte no trae ningún dato. Llena al menos un campo o una nota.";return}
-  cortes.push(r);
-  if(!store.set(K_CORTES,cortes)){m.className="msg err";m.textContent="Este navegador no deja guardar datos. Descarga un respaldo antes de cerrar.";}
-  else{m.className="msg ok";m.textContent="Corte guardado.";}
-  lastAdded=r.id;["#c-tot","#c-ag","#c-as","#c-ci","#c-cr","#c-per","#c-src","#c-nota"].forEach(id=>$(id).value="");
-  renderResultados(true);renderInicio(false);
-});
-$("#b-export").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify({app:"mentoria-30x",version:1,exportado:new Date().toISOString(),cortes,hechas:done},null,2)],{type:"application/json"});
-  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="respaldo-mentoria-30x-"+iso(today)+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
-  const m=$("#io-msg");m.className="msg ok";m.textContent=`Respaldo descargado con ${cortes.length} ${cortes.length===1?"corte":"cortes"} propios.`;
-});
-$("#b-import").addEventListener("change",e=>{
-  const file=e.target.files[0],m=$("#io-msg");if(!file)return;
-  const rd=new FileReader();
-  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=="mentoria-30x"||!Array.isArray(d.cortes))throw 0;
-    const ids=new Set(cortes.map(c=>c.id));const nuevos=d.cortes.filter(c=>c&&c.id&&c.fecha&&!ids.has(c.id));
-    cortes=cortes.concat(nuevos);done=Object.assign({},done,d.hechas||{});store.set(K_CORTES,cortes);store.set(K_DONE,done);
-    m.className="msg ok";m.textContent=`Respaldo cargado: ${nuevos.length} ${nuevos.length===1?"corte nuevo":"cortes nuevos"}.`;renderAll(false)}
-   catch(err){m.className="msg err";m.textContent="Ese archivo no es un respaldo de esta app."}
-   e.target.value=""};
-  rd.readAsText(file);
-});
 
 /* ================= arranque ================= */
 function renderAll(first){renderTimeline();renderInicio(first);renderAcu();renderAprendizajes();renderPlan();renderDic();renderNov();renderCom();renderMC();renderResultados(false)}
