@@ -550,11 +550,11 @@ html.motion .stack.rv:not(.in) i{transform:scaleX(0)}
     <div class="kpis" id="kpis"></div>
   </div>
   <div class="charts">
-    <div class="chart"><h3>Asistencia por semana</h3><p class="src">Porcentaje de reuniones a las que el cliente se conectó. Meta: 50 %. La última semana, del 30 de noviembre al 6 de diciembre, sale de la vista del tablero: reuniones terminadas sobre agendadas.</p><div class="plot" id="ch-asis"></div></div>
-    <div class="chart"><h3>Venta por semana</h3><p class="src">Dólares de la vertical, de lunes a domingo.</p><div class="plot" id="ch-ventas"></div></div>
+    <div class="chart"><h3>Asistencia por semana</h3><p class="src">Porcentaje de reuniones a las que el cliente se conectó. Meta: 50 %. Las dos últimas semanas salen de la vista del tablero: reuniones terminadas sobre agendadas. La del 7 de diciembre va del lunes al miércoles 9.</p><div class="plot" id="ch-asis"></div></div>
+    <div class="chart"><h3>Venta por semana</h3><p class="src">Dólares de la vertical, de lunes a domingo. La última barra va del 7 al 9 de diciembre.</p><div class="plot" id="ch-ventas"></div></div>
   </div>
   <div class="section">
-    <h3>Por closer · diciembre al 6</h3>
+    <h3>Por closer · diciembre al 9</h3>
     <div class="tablewrap"><table>
       <thead><tr><th>Closer</th><th>Venta</th><th>Ritmo</th><th>Agendas</th><th>Asistencia</th><th>Cierre</th><th>Sin actualizar</th><th>Por cobrar</th></tr></thead>
       <tbody id="t-closers-dic"></tbody>
@@ -585,7 +585,7 @@ html.motion .stack.rv:not(.in) i{transform:scaleX(0)}
 
 <footer><div class="wrap">
   <p>Fuentes: ocho grabaciones de Grain del 31 de octubre al 26 de noviembre de 2026 (la del 26 está en dos partes) y el resumen de Rich de la sesión del 1 de diciembre, que no quedó grabada. Los minutos citados son los de cada grabación.</p>
-  <p>Cifras de la vertical: tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 7 de diciembre a las 6:57 y corte del domingo 6. Noviembre y octubre se calcularon con los datos de ese tablero leídos el 3 de diciembre, con su misma regla.</p>
+  <p>Cifras de la vertical: tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 10 de diciembre a las 10:05 y corte del miércoles 9. Noviembre y octubre se calcularon con los datos de ese tablero leídos el 3 de diciembre, con su misma regla.</p>
 </div></footer>
 
 <script>
@@ -633,7 +633,7 @@ const SES=[
  {n:11,f:"2026-12-04",h:"Masterclass del 17 de diciembre",para:"Diseñar la masterclass para que agende y se pueda medir.",sale:"Estructura con la agenda abierta a mitad de sesión y premios de fin de año, responsable de comunidades (Maca o Dani) y tablero de asistentes, registrados, agendas y cierres.",mide:"Asistentes, registrados, agendas y cierres de la masterclass.",temas:["crec","demanda"]},
  {n:12,f:"2026-12-09",h:"Lanzamiento de Paid Media",para:"Llegar al lanzamiento del 10 de diciembre con el pitch y las referencias listas, y buscar la vía más corta de la parte alta del embudo al pago.",sale:"Pitch del programa, casos de referencia y acceso del equipo al coach del Second Brain.",mide:"Agendas y ventas de Paid Media en su primera semana.",temas:["oferta","brain"]},
  {n:13,f:"2026-12-11",h:"Asistencia en toda la vertical",para:"Revisar qué subió la asistencia: correo, llamada a la hora y el BDR nuevo.",sale:"Resultado del correo de confirmación, del diagnóstico de Juan Pablo y del BDR que trabaja con la planilla de Javier.",mide:"Asistencia semanal frente al 33 % de noviembre y reuniones sin resultado.",temas:["asis","seg"]},
- {n:14,f:"2026-12-15",h:"Equipo, cobro y comisiones",para:"Ordenar incentivos, cobro de lo vendido y el corte de comisiones.",sale:"Plan de equipo para enero, tablero de cobro y corte de comisiones al 15 de diciembre.",mide:"Dinero por cobrar (98.926 dólares al 7 dic) y ventas por closer.",temas:["cobro","equipo"]},
+ {n:14,f:"2026-12-15",h:"Equipo, cobro y comisiones",para:"Ordenar incentivos, cobro de lo vendido y el corte de comisiones.",sale:"Plan de equipo para enero, tablero de cobro y corte de comisiones al 15 de diciembre.",mide:"Dinero por cobrar (106.426 dólares al 10 dic) y ventas por closer.",temas:["cobro","equipo"]},
  {n:15,f:"2026-12-18",h:"Cierre de la mentoría",para:"Entregar el sistema de dirección y comparar los resultados con el punto de partida.",sale:"Manual de dirección, resultados frente al 31 de octubre, cifras de la masterclass, plan de enero y cierre del acuerdo.",mide:"Todos los indicadores frente al 31 de octubre.",temas:["rituales","enero"],final:true}
 ];
 const HECHAS=9;
@@ -655,7 +655,7 @@ const TEMAS=[
  {k:"crec",h:"Crecimiento",e:"run",d:"Masterclass el 17 de diciembre y otra en enero. Faltan la estructura y la medición."},
  {k:"rituales",h:"Rutinas de dirección y manual",e:"run",d:"Hay reunión diaria y revisión nocturna. Falta escribirlas como sistema."},
  {k:"oferta",h:"Precio y oferta",e:"run",d:"El equipo ya vende combos y Rich probó la reserva de 300 dólares."},
- {k:"cobro",h:"Cobro y cartera",e:"bad",d:"Hay 98.926 dólares por cobrar al 7 de diciembre en 71 ventas; 31.961 son de ventas con más de 30 días. Nadie gestionó cobro el domingo."},
+ {k:"cobro",h:"Cobro y cartera",e:"bad",d:"Hay 106.426 dólares por cobrar al 10 de diciembre en 75 ventas; 31.961 son de ventas con más de 30 días. Nadie gestionó cobro el miércoles 9."},
  {k:"equipo",h:"Equipo: contratación, incentivos y uno a uno",e:"run",d:"Uno a uno hechos con los tres closers y un BDR nuevo que trabaja con la planilla de Javier."},
  {k:"enero",h:"Plan de enero y programa nuevo",e:"run",d:"Paid Media se lanza el 10 de diciembre y la segunda masterclass es en enero."}
 ];
@@ -668,10 +668,11 @@ const SEED=[
  {id:"s-1125",seed:1,fecha:"2026-11-25",periodo:"Mes al 25 nov, toda la vertical (Instagram y TikTok + LinkedIn)",total:94378,agendas:738,asistencia:34,cierre:16,sinact:4.1,fuente:"Tablero diario «Seguimiento diario 30X», lectura de HubSpot del 26 nov a las 7:02",nota:"51 cupos: 54 % de la meta de 175.000 y 65 % del ritmo esperado. 30 de 738 reuniones sin actualizar. Asistencia: Instagram y TikTok 30 %, LinkedIn 36 %."},
  {id:"s-1130",seed:1,fecha:"2026-11-30",periodo:"Noviembre completo, toda la vertical",total:109138,agendas:802,asistencia:33.3,cierre:16.9,sinact:6.5,fuente:"Datos del tablero diario, lectura de HubSpot del 3 dic a las 5:53",nota:"59 cupos: 62 % de la meta de 175.000. Instagram y TikTok 37.708 US$, LinkedIn 71.430 US$. 483 reuniones sin conectarse y 52 sin actualizar."},
  {id:"s-1202",seed:1,fecha:"2026-12-02",periodo:"Diciembre al 2, toda la vertical",total:13750,agendas:58,asistencia:27.6,cierre:31.2,sinact:12.1,fuente:"Tablero diario, lectura de HubSpot del 3 dic a las 5:53",nota:"7 cupos, 112 % del ritmo esperado para la meta de 190.000. Asistencia: Instagram y TikTok 38 %, LinkedIn 24 %."},
- {id:"s-1206",seed:1,fecha:"2026-12-06",periodo:"Diciembre al 6, toda la vertical",total:28800,agendas:97,asistencia:28.9,cierre:35.7,sinact:13.4,fuente:"Tablero diario, lectura de HubSpot del 7 dic a las 6:57",nota:"15 cupos, 78 % del ritmo esperado (36.774). Instagram y TikTok 8.000, LinkedIn 20.800, Paid Media 0. 27 de 97 agendas canceladas; sin canceladas la asistencia es 40 %. 9 compromisos verbales abiertos por 17.500."}
+ {id:"s-1206",seed:1,fecha:"2026-12-06",periodo:"Diciembre al 6, toda la vertical",total:28800,agendas:97,asistencia:28.9,cierre:35.7,sinact:13.4,fuente:"Tablero diario, lectura de HubSpot del 7 dic a las 6:57",nota:"15 cupos, 78 % del ritmo esperado (36.774). Instagram y TikTok 8.000, LinkedIn 20.800, Paid Media 0. 27 de 97 agendas canceladas; sin canceladas la asistencia es 40 %. 9 compromisos verbales abiertos por 17.500."},
+ {id:"s-1209",seed:1,fecha:"2026-12-09",periodo:"Diciembre al 9, toda la vertical",total:36500,agendas:152,asistencia:27,cierre:29.3,sinact:13.2,fuente:"Tablero diario, lectura de HubSpot del 10 dic a las 10:05",nota:"19 cupos, 66 % del ritmo esperado (55.161). Instagram y TikTok 11.800, LinkedIn 24.700, Paid Media 0. 36 de 152 agendas canceladas; sin canceladas la asistencia es 35 %. 8 compromisos verbales abiertos por 15.550; de los 8 que vencían en el mes no cerró ninguno."}
 ];
 const METAS={"2026-11":175000,"2026-12":190000};
-/* semanas de lunes a domingo, toda la vertical. Hasta el 23 nov: datos dr del tablero (asistencia = atendidas/reuniones). La del 30 nov: vista del tablero al 6 dic (terminadas/agendas, cierre/terminadas); venta = 7.500 del 30 nov + 28.800 del 1 al 6 dic */
+/* semanas de lunes a domingo, toda la vertical. Hasta el 23 nov: datos dr del tablero (asistencia = atendidas/reuniones). Desde el 30 nov: vista del tablero (terminadas/agendas, cierre/terminadas), lectura del 10 dic; venta 30 nov = 7.500 del 30 nov + 28.800 del 1 al 6 dic; la del 7 dic va del lunes al miércoles 9 (53 agendas sin contar las 20 de hoy jueves, 10 terminadas, 2 ganadas, 7.700 US$) */
 const SEM=[
  {f:"2026-10-12",venta:23805,asis:42.1,conv:14.8},
  {f:"2026-10-19",venta:29650,asis:46.2,conv:9.3},
@@ -680,7 +681,8 @@ const SEM=[
  {f:"2026-11-09",venta:30623,asis:34.2,conv:18.9},
  {f:"2026-11-16",venta:42110,asis:37.7,conv:16.9},
  {f:"2026-11-23",venta:14955,asis:34.8,conv:8.5},
- {f:"2026-11-30",venta:36300,asis:30.2,conv:30.8}
+ {f:"2026-11-30",venta:36300,asis:32.3,conv:28.6},
+ {f:"2026-12-07",venta:7700,asis:18.9,conv:20,parcial:true}
 ];
 /* noviembre completo, solo programas de la vertical */
 const CLOSERS=[
@@ -688,20 +690,20 @@ const CLOSERS=[
  {n:"Daniela Camacho",venta:23918,cupos:12,reu:187,asis:30.5,conv:21.1,ga:12,sin:7,plan:"Asistencia y volumen: puede ganar el doble"},
  {n:"Angely Estrada",venta:15015,cupos:8,reu:183,asis:31.1,conv:10.5,ga:6,sin:2,plan:"Cámara, reuniones completas y discovery"}
 ];
-/* diciembre del 1 al 6, vista del tablero (lectura 7 dic 6:57); cartera desde septiembre */
+/* diciembre del 1 al 9, vista del tablero (lectura 10 dic 10:05); cartera desde septiembre */
 const CLOSERS_DIC=[
- {n:"Daniela Camacho",meta:56000,venta:18750,cupos:8,ritmo:173,ag:27,te:11,ga:6,can:2,sin:2,cobrar:51648,saldo:32},
- {n:"Juan Pablo Ríos",meta:60000,venta:9850,cupos:5,ritmo:85,ag:41,te:9,ga:3,can:15,sin:7,cobrar:35324,saldo:31},
- {n:"Angely Estrada",meta:32000,venta:1950,cupos:1,ritmo:31,ag:29,te:8,ga:1,can:10,sin:4,cobrar:11955,saldo:8}
+ {n:"Daniela Camacho",meta:56000,venta:20550,cupos:9,ritmo:126,ag:46,te:17,ga:7,can:4,sin:3,cobrar:53548,saldo:33},
+ {n:"Juan Pablo Ríos",meta:60000,venta:11850,cupos:6,ritmo:68,ag:61,te:13,ga:4,can:22,sin:3,cobrar:37124,saldo:32},
+ {n:"Angely Estrada",meta:32000,venta:5850,cupos:3,ritmo:63,ag:45,te:11,ga:1,can:10,sin:14,cobrar:15755,saldo:10}
 ];
-const CARTERA={fecha:"2026-12-07",porCobrar:98926,ventasConSaldo:71,vendido:280569,cobrado:181642,pct:65,mas30:31961};
+const CARTERA={fecha:"2026-12-10",porCobrar:106426,ventasConSaldo:75,vendido:288269,cobrado:181842,pct:63,mas30:31961};
 const FUENTE_TABLERO="Datos del tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 3 dic a las 5:53. Venta y reuniones de los programas de la vertical.";
-const FUENTE_DIC="Vista del tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 7 dic a las 6:57, mes del 1 al 6.";
+const FUENTE_DIC="Vista del tablero diario «Seguimiento diario 30X», sección Social Media Sales, con lectura de HubSpot del 10 dic a las 10:05, mes del 1 al 9.";
 
 /* ---------- diciembre en embudo ---------- */
 /* base: octubre + noviembre de la vertical. 102 ventas ganadas de 584 reuniones atendidas; 268.492,52 US$ */
 const BASE={conv:102/584,ticket:268492.52/102,meses:"octubre y noviembre"};
-const DIC={meta:190000,dias:31,corte:"2026-12-06",reu:97,te:28,ga:10,venta:28800,cupos:15,can:27};
+const DIC={meta:190000,dias:31,corte:"2026-12-09",reu:152,te:41,ga:12,venta:36500,cupos:19,can:36};
 
 /* ---------- noviembre frente a octubre ---------- */
 const NOV={
@@ -1009,7 +1011,7 @@ function renderClosers(){
   $("#src-closers").textContent=FUENTE_TABLERO+" Los tres closers suman 74.238 US$. Los otros 34.900 US$ de la vertical los vendieron closers de otros equipos: Luigi 16.200, Jesús 6.750, Rich 6.550, Julio 1.500 y 3.900 de otra persona. Diciembre va en la tabla de arriba.";
   const st=r=>r>=100?["ok","al ritmo"]:r>=85?["run","cerca"]:["bad","atrás"];
   $("#t-closers-dic").innerHTML=CLOSERS_DIC.map(c=>{const k=st(c.ritmo);return `<tr><td><b>${esc(c.n)}</b></td><td class="n">${usd(c.venta)}<span class="note">${c.cupos} ${c.cupos===1?"cupo":"cupos"} · meta ${usd(c.meta)}</span></td><td class="n"><span class="pillst ${k[0]}">${c.ritmo} %</span><span class="note">${k[1]}</span></td><td class="n">${c.ag}<span class="note">${c.can} canceladas</span></td><td class="n">${pct(c.te/c.ag*100)}<span class="note">${c.te} terminadas</span></td><td class="n">${pct(c.ga/c.te*100)}<span class="note">${c.ga} ${c.ga===1?"ganada":"ganadas"}</span></td><td class="n">${c.sin}</td><td class="n">${usd(c.cobrar)}<span class="note">${c.saldo} ventas con saldo</span></td></tr>`}).join("");
-  $("#src-closers-dic").textContent=FUENTE_DIC+" Ritmo: venta frente a lo que su meta pedía al día 6. Asistencia: terminadas sobre agendas; cierre: ganadas sobre terminadas. Las metas de los tres closers suman 148.000 de los 190.000 de la vertical; Paid Media (50.000) aún no vende. Juan Pablo tiene 15 de sus 41 agendas canceladas. Por cobrar: cartera desde septiembre.";
+  $("#src-closers-dic").textContent=FUENTE_DIC+" Ritmo: venta frente a lo que su meta pedía al día 9. Asistencia: terminadas sobre agendas; cierre: ganadas sobre terminadas. Las metas de los tres closers suman 148.000 de los 190.000 de la vertical; Paid Media (50.000) aún no vende. Juan Pablo tiene 22 de sus 61 agendas canceladas y Angely tiene 14 reuniones sin actualizar. Por cobrar: cartera desde septiembre.";
 }
 
 /* ---------- inicio: acuerdos ---------- */
@@ -1033,7 +1035,7 @@ function renderDic(){
     const m=Math.ceil(r.meta),esp=r.meta*f,p=Math.min(1,r.v/m),ritmo=r.v/esp;
     const st=ritmo>=1?["ok","al ritmo"]:ritmo>=.85?["run","cerca del ritmo"]:["bad","atrás del ritmo"];
     return `${r.rate?`<p class="fn-rate">${r.rate}</p>`:""}<div class="fn-row" style="--tw:${100-i*11}%"><div class="lab">${r.l}<small>${esc(r.s)}</small></div><div class="fn-track" role="img" aria-label="${r.l}: ${r.fmt(r.v)} de ${r.fmt(m)}; lo esperado al ${fShort(DIC.corte)} es ${r.fmt(esp)}"><i class="fill${ritmo>=1?" ok":""}" style="--p:${Math.max(p,.006)}"></i><span class="exp" style="left:${Math.min(100,esp/m*100)}%"><span>${r.fmt(esp)}</span></span></div><div class="val"><b>${r.fmt(r.v)}</b><span>de ${r.fmt(m)} · <span class="pillst ${st[0]}">${Math.round(ritmo*100)} % ${st[1]}</span></span></div></div>`}).join("");
-  $("#dic-src").textContent=`Corte del ${fLong(DIC.corte)}, vista del tablero: ${DIC.reu} agendas (${DIC.can} canceladas), ${DIC.te} terminadas (${pct(DIC.te/DIC.reu*100)}), ${DIC.ga} ganadas (${pct(DIC.ga/DIC.te*100)} de las terminadas) y ${usd(DIC.venta)} en ${DIC.cupos} cupos. Con 50 % de asistencia, el volumen necesario baja a ${int(Math.ceil(te/.5))} reuniones, casi las 802 de noviembre. Metas del tablero por programa: Instagram y TikTok 72.000 (lleva 8.000), LinkedIn 68.000 (20.800) y Paid Media 50.000 (0).`;
+  $("#dic-src").textContent=`Corte del ${fLong(DIC.corte)}, vista del tablero: ${DIC.reu} agendas (${DIC.can} canceladas), ${DIC.te} terminadas (${pct(DIC.te/DIC.reu*100)}), ${DIC.ga} ganadas (${pct(DIC.ga/DIC.te*100)} de las terminadas) y ${usd(DIC.venta)} en ${DIC.cupos} cupos. Con 50 % de asistencia, el volumen necesario baja a ${int(Math.ceil(te/.5))} reuniones, casi las 802 de noviembre. Metas del tablero por programa: Instagram y TikTok 72.000 (lleva 11.800), LinkedIn 68.000 (24.700) y Paid Media 50.000 (0).`;
   if(io)reveal($("#funnel"));
 }
 $("#seg-su").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;suDic=+b.dataset.su;$("#seg-su").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderDic()});
